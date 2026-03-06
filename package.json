@@ -1,0 +1,16 @@
+{
+  "name": "labscavengers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local demo website for lab researchers to search consumables across vendors and save favorites into custom categories.",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "lab",
+    "research",
+    "ordering",
+    "favorites"
+  ]
+}
+

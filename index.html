@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LabScavengers – Lab Ordering Companion</title>
+    <meta
+      name="description"
+      content="Search common lab consumables across vendors, compare prices, and save your favorites into custom categories."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">LS</span>
+          <div class="brand-text">
+            <span class="brand-name">LabScavengers</span>
+            <span class="brand-tagline">Find, compare, and favorite lab supplies</span>
+          </div>
+        </div>
+        <nav class="topbar-nav">
+          <button id="nav-search" class="nav-button nav-button-active" type="button">
+            Search
+          </button>
+          <button id="nav-favorites" class="nav-button" type="button">
+            Favorites
+          </button>
+        </nav>
+      </header>
+
+      <main class="main">
+        <section id="search-view" class="view view-active" aria-label="Search lab supplies">
+          <section class="hero">
+            <div>
+              <h1>Search lab supplies across vendors</h1>
+              <p class="hero-subtitle">
+                Type what you need – petri dishes, serological pipettes, microcentrifuge tubes – and compare
+                options side by side. Save your go‑to items into custom favorite categories for next time.
+              </p>
+            </div>
+            <form id="search-form" class="search-form" autocomplete="off">
+              <label class="search-label" for="search-input">Search for an item</label>
+              <div class="search-input-wrapper">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input
+                  id="search-input"
+                  name="q"
+                  type="search"
+                  placeholder="e.g. 90 mm petri dishes, 15 mL serological pipettes..."
+                  required
+                />
+                <button type="submit" class="primary-button">Search</button>
+              </div>
+              <p class="search-hint">
+                Try keywords like <strong>“petri”</strong>, <strong>“pipette”</strong>, or <strong>“tube”</strong>.
+              </p>
+            </form>
+          </section>
+
+          <section class="results-section" aria-label="Search results">
+            <div id="search-meta" class="search-meta" aria-live="polite"></div>
+            <div id="results-container" class="results-grid"></div>
+            <div id="no-results" class="empty-state" hidden>
+              <h2>No items found</h2>
+              <p>
+                Try a broader keyword, or different spelling. This demo uses a curated catalog of common lab
+                consumables.
+              </p>
+            </div>
+          </section>
+        </section>
+
+        <section id="favorites-view" class="view" aria-label="Favorite items" hidden>
+          <header class="view-header">
+            <h1>Your favorites</h1>
+            <p class="hero-subtitle">
+              Organize your most trusted items into custom categories like “Cell Culture”, “Molecular Biology”, or
+              “General Plastics” so you can reorder in seconds.
+            </p>
+          </header>
+
+          <section id="favorites-empty" class="empty-state">
+            <h2>No favorites yet</h2>
+            <p>
+              Run a search, click the <strong>“Save to favorites”</strong> button on an item, and choose (or create)
+              a category. Your choices will appear here.
+            </p>
+          </section>
+
+          <section id="favorites-categories" class="favorites-categories" hidden></section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>LabScavengers · Local demo for lab ordering workflows</div>
+        <div class="footer-note">
+          Data shown here is sample only. Always confirm pricing and availability with the vendor.
+        </div>
+      </footer>
+    </div>
+
+    <dialog id="favorite-dialog" class="favorite-dialog">
+      <form method="dialog" class="favorite-dialog-inner" id="favorite-form">
+        <header class="favorite-dialog-header">
+          <h2>Save to favorites</h2>
+        </header>
+        <div class="favorite-dialog-body">
+          <p class="favorite-dialog-item" id="favorite-item-summary"></p>
+
+          <label class="field">
+            <span class="field-label">Category</span>
+            <input
+              id="favorite-category-input"
+              name="category"
+              list="favorite-category-datalist"
+              placeholder="e.g. Cell Culture, Molecular Biology, General Plastics"
+              required
+            />
+            <datalist id="favorite-category-datalist"></datalist>
+            <span class="field-hint">Choose an existing category or type a new one.</span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Optional note</span>
+            <textarea
+              id="favorite-note-input"
+              name="note"
+              rows="2"
+              placeholder="e.g. Great quality, use for all cloning work."
+            ></textarea>
+          </label>
+        </div>
+        <footer class="favorite-dialog-footer">
+          <button type="button" class="ghost-button" id="favorite-cancel-button">Cancel</button>
+          <button type="submit" class="primary-button">Save</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
+
